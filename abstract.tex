@@ -1,0 +1,498 @@
+\documentclass{ctexbook}
+%包含类型article,report,book,slide(幻灯片)
+%若无说明则使用10pt,letterpaper
+%[fleqn]数学公式左对齐
+%[leqno]数学公式编号放置左侧
+\everymath{\displaystyle}
+\usepackage{amsmath,amsthm,amssymb}%usepackage调用宏包
+\usepackage{setspace}%控制行间距
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage{amscd}
+\usepackage{caption}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\hypersetup{hidelinks,
+	colorlinks=true,
+	allcolors=black,
+	pdfstartview=Fit,
+	breaklinks=true}
+\newtheorem{Thm}{定理}[section]%重定义了几个环境
+\newtheorem{Lem}{引理}[section]
+\newtheorem{Def}{定义}[section]
+\newtheorem{Cor}{推论}[section]
+\newtheorem{Exa}{例}[section]
+\newtheorem{Rem}{注}[section]
+\newtheorem{Question}{练习}[section]
+\newtheorem{Prop}{命题}[section]
+\def\st{\stackrel}%堆叠
+\def\sb{\subset}%集合包含
+\def\R{\mathbb{R}}
+\def\N{\mathbb{N}}
+\def\Z{\mathbb{Z}}
+\def\Q{\mathbb{Q}}
+\def\C{\mathbb{C}}
+\def\K{\mathbb{K}}
+\def\r{\mathcal{R}}%数学环境中空心粗体
+\def\A{\mathscr{A}}
+\def\B{\mathscr{B}}
+\def\L{\mathscr{L}}
+\def\F{\mathscr{F}}
+\def\LL{\lim\limits_{n\rightarrow \infty}}
+\def\J{\bigcap\limits_{n=1}^{\infty}}
+\def\OL{\varlimsup\limits_{n\rightarrow \infty}}
+\def\UL{\varliminf\limits_{n\rightarrow \infty}}
+\author{WangHu\\Ocean University of China}
+\title{抽象代数}
+\date{\today}
+\newpage%重开一页
+
+\begin{document}
+	\maketitle 
+	\newpage
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[height = 18cm, width = 14cm]{math.pdf}
+		\caption*{数学是一种理性的精神使人类的思维得以运用到最完善的程度---克莱因}
+	\end{figure}
+	\tableofcontents
+	\section{预备知识}
+	\subsection{二元运算}
+	集合由某个性质决定，$A=\{x:P(x)\}$
+	
+	$A,B$直积$A\times B=\{(x,y):x\in A,y\in B\}$,还可以定义有限个集合的直积
+	
+	$A,B$为两个集合，规定$f:\forall xin A,\exists !x'\in B$与之对应，那么$f$为从$A\to B$的映射，$x'=f(x)$为$x$在$f$下的像，$x$为$x'$的原像，记为$f:A\to B$
+	
+	映射的乘积，$f:A\to B,g:B\to C,(gf)(x)=g(f(x))$
+	
+		
+		\begin{tikzpicture}
+			% 定义节点
+			\node (A) at (0,0) {$A$};
+			\node (B) at (3,0) {$B$};
+			\node (C) at (1.5,-2) {$C$};
+			
+			% 绘制箭头和标签
+			\draw[->] (A) -- node[above] {$f$} (B);
+			\draw[->] (B) -- node[right] {$g$} (C);
+			\draw[->] (A) -- node[left] {$g \circ f$} (C);
+		\end{tikzpicture}
+		
+	映射的复合满足结合律
+	
+	考虑单射和满射，单射$B$中任意一个元素至多只有一个原像，这是因为陪域是值域的超集，可能就没有原像。单射的充分必要条件是$$f(x_1)=f(x_2) iff x_1=x_2$$
+	满射，又叫做映上的映射，即$f(A)=B,f^{-1}(y)\neq \phi,\forall y\in B$
+	
+	既为单射又为满射的是双射，也可以叫做一一对应。
+	
+	定义恒等映射$id_A(x)=x.\forall x\in A,id_A:A\to A$
+	
+	$f:A\to B$为双射$\longleftrightarrow \exists g:B\to A,s.t. gf=id_A,fg=id_B,f=g^{-1}$
+	
+	$A_0\subset A$,定义嵌入映射$i(x)=x,\forall x\in A_0,A_0\to A$，显然这是单的。若$f:A_0\to B,g:A\to B,gi=f$，那么$f$为$g$的限制，
+	
+	二元运算$\phi(a,b)=a+b,\phi(a,b)=a*b$等等，二元运算有可能满足结合律，交换律
+	
+	定义连乘积和连加和
+	$$\prod_{i=1}^{n}a_i=\prod_{j=1}^{r}\left(\prod_{k=n_{j-1}+1}^{n_j}a_k\right)$$
+	
+	$$\sum_{i=1}^{n}a_i=\sum_{j=1}^{r}\left(\sum_{k=n_{j-1}+1}^{n_j}a_k\right)$$
+	其中$0=n_0<n_1<\cdots<n_r=n$
+	\subsection{等价关系,同余关系与商集}
+	
+	考虑集合$A$中两个元素的关系$R$,也就是$A\times A$的一个性质
+	
+	$a,b$有关系$R,aRb$
+	\begin{Def}
+		等价关系:\item 对称性 $a\sim b\Rightarrow b \sim a$
+		\item 自反性 $a \sim a$
+		\item 传递性 $a\sim b,b\sim c\Rightarrow a\sim c$
+	\end{Def}
+	
+	\begin{Exa}
+		$a\sim b\Longleftrightarrow n|a-b,a\equiv b(\mod n)$是一个等价关系
+	\end{Exa}
+	与$a$等价的元素全体构成$a$的等价类,记作$[a],\st{-}{a},K_a$
+	
+	上例中等价类$[0],[1],\cdots,[n-1]$
+	
+	等价类如果不重合,那么一定不相交,等价类恰好是集合的一个分划，即每个集合不相交，并起来就是原集合
+	
+	
+	若$[a]\cap [b]\neq \phi,c=[a]\cap [b]$,那么$c\sim a,c\sim b$,由传递性可知$[a]=[b]$
+	
+	定义了一个等价关系,集合可以被分为互不相交的等价类之并,另一方面这是一个划分,等价关系决定了一个划分
+	
+	\begin{Def}
+		给定了一个等价关系$\sim$,所有等价类的集合为商集,记作$A/\sim,\st{-}{A}$
+	\end{Def}
+	
+	记例子的商集为$\Z_n$,模$n$剩余类
+	
+	可以定义自然映射，$\pi(a)=K_a,\forall a\in A \pi:A\to K_a$
+	
+	\begin{Def}
+		二元运算:$S\times S\longmapsto S$,是一个封闭的运算
+	\end{Def}
+	
+	设$F:A\to B $是满射，在$A$上定义了关系$R,a\sim b\longleftrightarrow f(a)=f(b)$,这是一个等价关系。这是显然的。$\pi:A\to A/R$为自然映射，是一个满射，证明存在一个$g:A/R\to B$为双射
+	
+	
+	
+	\begin{Def}
+		同余关系，一个等价关系满足$a\sim b,c\sim d\to ac\sim bd$，这时等价类也叫作同余类
+	\end{Def}
+	\section{群论}
+	\subsection{群概念}
+	首先定义半群:二元运算$(S,\cdot)$(封闭的)满足结合律
+	
+	$(a\cdot b)\cdot c=a\cdot (b\cdot c)$即为半群
+	幺元$e$
+	
+	$$e\cdot a=a\cdot e=a$$
+	
+	半群存在幺元即为幺半群
+	
+	满足$a\cdot b=b\cdot a$(交换律)的半群为交换半群
+	
+	半群有幺元,任意元素均有逆元$a^{-1}\cdot a=a\cdot a^{-1}=e$,即为群
+	
+	根据群含元素个数$|G|$,由有限群和无限群,阶数$|G|=n$即为元素个数
+	
+	减弱群的定义,半群1.含有左幺元(右幺元)2.任意元素含有左逆元(右逆元)
+	\subsection{子群与陪集分解}
+	$H\subset G,H$满足$G$的运算,也构成群,$H<G,H$为$G$的子群
+	
+	判断子群$1.\forall a,b \in G,a\cdot b\in G,a^{-1}\in G$
+	
+	$2.\forall a,b \in G,a\cdot b^{-1}\in G$
+	
+	定义群的中心$C=\{c\in G| \forall g in G, cg=gc\}$
+	
+	$C$中的元素与$G$的元素可交换
+	
+	$C<G$
+	
+	子群的交仍然是子群,$a,b\in \bigcap H_i,a,b \in \forall H_i,ab^{-1}$也在子群的交中
+	
+	从而可以定义生成子群$<S>$,是所有含$S$的元素的子群的交,显然是子群,$<S>$是含$S$
+	的最小的子群
+	
+	$H=<S>$那么$S$是$H$的生成元,$S$有限,那么$H$是有限生成的子群,有限生成的群
+	
+	无限群也可以有限生成,$Z=<1>,Z$是一个无限循环群
+	
+	定义群中元素的周期,$o(a)=n,a^n=e$,其中周期是最小正整数
+	
+	$o(a)=n$,那么$<a>=\{e,a,a^2,a^3,\cdots,a^{n-1}\}$
+	
+	循环群的阶数为$n$
+	
+	最重要的部分:利用子群$H$来构造$G$的分划
+	
+	考虑右陪集$a,b\in G ,Ha=Hb$的充分必要条件,$ab^{-1}\in H$
+	
+	定义等价关系$a\sim b\Longleftrightarrow ab^{-1}\in H$
+	
+	右陪集实际上对应这样一个等价关系
+	
+	根据等价类的概念$[a]=Ha,a\cdot a^{-1}H^{-1}\in H$
+	
+	等价关系构成了一个集合的分划
+	
+	$G$有限时$|G|<+\infty ,|G|=|H|[G:H],[G:H]$为右陪集的个数
+	
+	
+	\subsection{正规子群与商群}
+	对于某些子群$H$来说$\forall a\in G,aH=Ha$,这种子群是正规子群
+	
+	正规子群一定是子群
+	
+	子群$H\qquad h_1,h_2\in H,h_1h_2^{-1}\in H$
+	
+	正规子群$H\triangleleft G \qquad Hg=gH,g^{-1}hg \in H,g^{-1}h_1g\in H,g^{-1}h_2^{-2}g\in H,g^{-1}h_1h_2^{-1}g \in H\Rightarrow h_1h_2^{-1}\in H$
+	
+	$[G:H]=2,H\triangleleft G$
+	
+	左右陪集的分划$G=H\cup Ha=H\cup aH$
+	
+	故$aH=Ha$
+	
+	定义换位子元$a,b\in G,[a,b]=a^{-1}b^{-1}ab$
+	
+	所有换位子元$[G,G]\triangleleft G$
+	
+	$[a,b]^{-1}=[b,a],g[a,b]g^{-1}=[gag^{-1},gbg^{-1}]$
+	
+	有逆元,可以交换
+	
+	定义正规化子$H<G N(H)={g\in G,gh=hg}$
+	
+	$H\triangleleft N(H),N(H)$是包含H作为正规子群的最大子群
+	
+	$K<G,H\triangleleft K,c\in K,cH=Hc$一定是$N(H)$的子集
+	
+	利用正规子群定义商群
+	
+	$H\triangleleft G,G/H$
+	
+	考虑等价类$a\sim Ha,\st{-}{a}=Ha$
+	
+	定义运算$\st{-}{a}\st{-}{b}=\st{-}{ab}$
+	
+	$Ha=Ha_1,Hb=Hb_1,s.t. Hab=Ha_1b_1$
+	
+	根据等价关系$aa_1^{-1}\in H,bb_1^{-1}\in H,ab(a_1b_1)^{-1}=abb_1^{-1}a_1{-1}\in H$
+	
+	而$bb_1^{-1}\in H$
+	
+	故而运算定义合理
+	
+	一个例子
+	
+	哈密顿四元数群$Q_8=\{1,-1,i,-1,j,-j,k,-k\}$
+	
+	联想右手直角坐标系
+	
+	$ij=k,ji=-k,jk=i,kj=-i,ki=j,ik=-j,i^2=j^2=k^2=-1$
+	
+	平凡子群${1},Q_8$,二阶子群$\{1.-1\},\{1,i,-1,-i\}\cdots$
+	
+	所有子群为正规子群,但$Q_8$不可交换
+	
+	
+	\subsection{同态与同构}
+	保持运算的映射为同态
+	
+	$(G_1,\cdot),(G_2,*),\forall a,b \in G_1,f(a\cdot b)=f(a)*f(b)$
+	
+	那么$f$为同态
+	
+	单射那么为单同态,满射那么为满同态,双射那么为同构,记作$G_1\cong G_2$
+	
+	同构的群,运算结构是相同的
+	
+	例子$\forall a\in G_1,f(a)=e_2$,将一切元素映为幺元,为平凡同态
+	
+	$G\longmapsto G\quad f(a)=a$恒等映射
+	
+	$(\R,+)\longmapsto (\R^{+},*)\quad f(x)=2^{x}$
+	
+	性质
+	
+	将幺元映为幺元,将逆元映为逆元
+	
+	若为群同态
+	
+	$G_1\longmapsto G_2,Im f< G_2,Ker(f)\triangleleft G_1 $
+	
+	$f(a),f(b)\in Im f,f(a)f^{-1}(b)=f(ab^{-1})\in Im f$
+	关于映射核的定义
+	$x \in Ker f,f(x)=e_2,K=Ker f$
+	
+	只要证明$ak^{-1}a\in K$即可$f(aka^{-1})=f(a)f(k)f^{-1}(a)=f^{-1}e_2f(a)=e_2$
+	
+	显然
+	
+	事实上,一个正规子群即可确定一个自然同态
+	
+	$H\triangleleft G,G\cong G/H,a\longmapsto \st{-}{a}$
+	
+	另一方面在同态存在时,$Ker f$为$G_1$的正规子群,故有$G_1/Ker f\cong Im f$
+	
+	若为满射时
+	
+	$G_1/Ker f\cong G_2$,诱导出$\st{-}{f}(\st{-}{a})=f(a)$
+	
+	证明映射的合理性
+	$\st{-}{a}=\st{-}{b}$时,$ab^{-1}\in K,f(ab^{-1})=e_2\Longrightarrow f(a)=f(b)$
+	
+	有如下的交换图
+	
+	\begin{tikzcd}
+		G_1 \arrow{r}{\phi} \arrow{d}{\pi} & G_2 \\
+		G/H \arrow{ru}{\bar{\phi}} & 
+	\end{tikzcd}
+	
+	
+	
+	自然同构往往用$\pi$表示
+	
+	$f:G_1\longmapsto G_2$
+	满同态将子群映为子群,$H<G_1,f(H)<G_2$
+	
+	映射$H\longmapsto f(H)$定义了$G_1$子群集与$G_2$子群集之间的一一对应
+	
+	$H\triangleleft G_1\Longleftrightarrow f(H)\triangleleft G_2$
+	
+	$$G_1/H\cong G_2/f(H)$$
+	
+	$Ha\longmapsto f(H)f(a)$
+	
+	$H<G_1,a,b\in H,ab^{-1}\in H,f(ab^{-1})=f(a)f^{-1}(b)\in f(H)$
+	
+$H_1\triangleleft G_1,H_2\triangleleft G_2,f(H_1)\subset H_2$
+
+存在$\st{-}{f}.s.t.G_1/H_1\longmapsto G_2/H_2$为一个同态
+
+$		
+		\begin{tikzpicture}
+			\matrix (m) [matrix of math nodes,row sep=3em,column sep=4em,minimum width=2cm]
+			{
+				G_1/H_1 & G_2/H_2 \\
+				G_1 & G_2 \\};
+			\path[-stealth]
+			(m-1-1) edge node [left] {$f$} (m-1-2)
+			edge node [below] {$\eta_1$} (m-2-1)
+			(m-2-1.east|-m-2-2) edge node [below] {$f$}
+			node [above] {$\phantom{f}$} (m-2-2)
+			(m-1-2) edge node [right] {$\eta_2$} (m-2-2);
+		\end{tikzpicture}
+$	
+
+	$H_1g\longmapsto f(H_1)f(g)$
+	
+	\begin{Thm}
+		第一同构定理:$H\triangleleft G,N\triangleleft G,H\subset N$
+		$$G\cong G/H,f:G\longmapsto G/H,N\longmapsto N/H$$
+		$$G/N\cong (G/H)/(N/H)$$
+	\end{Thm}
+	
+	自同构全体$Aut G,G\longmapsto G$,内自同构全体$Inn G,x\longmapsto axa^{-1}$
+	
+	$Inn G\triangleleft Aut G,InnG\cong Aut G/C$
+	
+	证明
+	
+	$\phi_{a}(x)=axa^{-1},\phi_b(x)=bxb^{-1}$
+	
+	$\phi_a\phi_b(x)=a(bxb^{-1})a^{-1}=\phi_{ab}(x),\phi_{a^{-1}}(x)\in Inn G$
+	
+	故$Inn G< Aut G$
+	
+	下面证明是正规子群$f^{-1}\phi_af(x)=f^{-1}(af(x)a^{-1})=f^{-1}(a)xf(a)\in Inn G$
+	
+	作映射$\beta(a)\longmapsto \phi_a,Ker(\beta)={a,axa^{-1}=x}$
+	
+	即为中心
+
+	\subsection{循环群}
+	循环群可以由一个元素生成,循环群可以分为无限循环群和有限循环群
+	
+	$(\Z,+)=<1>or<-1>,\Z_n$
+	
+	所有循环群与他们同构
+	
+	无限循环群
+	
+	$f:\Z \longmapsto G,m\longmapsto a^m$
+	
+	有限循环群
+	
+	$f:\Z_n\longmapsto G,m\longmapsto a^m$
+	
+	考虑$Kerf,nk,f(nk)=a^{nk}=e,Kerf=n\Z$
+	
+	$G\cong \Z/n\Z=\Z_n$
+	
+	$\sigma\in AutG,\sigma(a^k)=\sigma^k(a)\Longrightarrow o(a)=o(\sigma(a))$
+	
+	$G=<S>\Longrightarrow G=<\sigma(S)>$
+	
+	$|G|=+\infty ,|Aut G|=2$
+	
+	$G=<1>=<-1>=<\sigma(1)>=<\sigma(-1)>$
+	
+	要么$m\to m$,要么$m\to -m$
+	
+	二阶群必是循环群
+	
+	
+	
+	\subsection{置换群}
+	
+	任何一个有限群同构与某个置换群
+	
+	$
+	\begin{aligned}
+		&\left\{ \begin{pmatrix}x_1 & x_2 & x_3 \\ x_1 & x_2 & x_3\end{pmatrix}, \begin{pmatrix}x_1 & x_2 & x_3 \\ x_2 & x_1 & x_3\end{pmatrix}, \begin{pmatrix}x_1 & x_2 & x_3 \\ x_3 & x_2 & x_1\end{pmatrix}, \begin{pmatrix}x_1 & x_2 & x_3 \\ x_1 & x_3 & x_2\end{pmatrix} \right\} \\
+		&\text{其中每个矩阵表示一个置换。}
+	\end{aligned}
+	$
+	
+	简单起见,可以省略$x$
+	
+	更简单来说$(1,2,3)$即可表示第二个矩阵,$1\to 2,2\to 3,3\to 1$
+	
+	显然,一个置换可以有多种写法,置换$\sigma,\sigma(1)=2,\sigma(2)=3=\sigma(\sigma(1))=\sigma^2(1),\sigma^3(1)=1$,这有3个元,$k$个元素的置换,周期为$k$
+	
+	这里为了统一,置换的复合一律从左到右
+	
+	两个无相同元素的置换可以交换顺序复合
+	
+	$\sigma$是一个置换,$\sigma^{-1}(i_1,i_2,\cdots i_n)\sigma=(i_1\sigma,i_2\sigma,\cdots,i_n\sigma)$
+	
+	将右侧元素带入左侧,从左到右依次运算,即可得到下一个元素,和右侧元素相同
+	
+	定义两个元素的置换为对换
+	
+	含有$k$个元素的置换可以写成$k+1$个对换
+	
+	表示方式不唯一,但奇偶性保持不变,,立刻可以定义奇,偶置换
+	
+	$n$元置换全体为$s_n$,偶置换全体为$A_n$
+	
+	$|S_n=n!|,|A_n|=\frac{n!}{2}$
+	
+	偶置换与偶置换复合仍然为偶置换,偶置换的逆置换也为偶置换,显然$A_n< G_n$
+	
+	$|S_n|=|A_n|\cdot [G:A]$,另一方面指数为2,更据左陪集和右陪集,$A_n \triangleleft S_n$
+	
+	一个极好的例子,$K\triangleleft H,H\triangleleft G$,但$K \triangleleft G$未必成立
+	
+	$\{(1),(1,2)(3,4),(1,3)(2,4),(1,4)(2,3)\}\triangleleft A_4$,却并非$S_4$正规子群
+	
+	$K_4$为克莱因4元群
+	
+	考察$S_n,A_n$的生成元
+	
+	$$S_n=<(1,2),(1,3),\cdots (1,n)>$$
+	$$A_n=<(1,2,3),(1,2,4)\cdots (1,2,n)>$$
+	$$S_n=<(1,2),(1,2,\cdots,n)>$$
+	
+	证明
+	
+	任意一个置换$\sigma\in S_n,\sigma=(i_1,i_2,\cdots,i_k)=(1,i_1)(1,i_2)$
+	
+	$n\geqslant 5$时,交错群$A_n$为单群(没有不平凡的正规子群)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{环论}
+	环(Ring)定义了两种运算
+	
+	$(R,+,*)$
+	
+	$(R,+)$为交换群,$(R,*)$为半群
+	
+	若乘法的半群有幺元,为含幺半群,那么叫做含恒等元的环
+	
+	
+	
+	\end{document}
